@@ -11,9 +11,9 @@
     try {
         [Net.ServicePointManager]::SecurityProtocol = $tls -bor [Net.SecurityProtocolType]::Tls12
         $zip = Join-Path $dir 'release.zip'
-        $url = 'https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.6/IKELOS-Windows-x64.zip'
+        $url = 'https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.7/IKELOS-Windows-x64.zip'
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip -TimeoutSec 120
-        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '22ce7f4b7b084058e9e949cc2b5c521bfbb1814b73e94b6fa6e0dfe0ad6c4d4d') { throw 'IKELOS release checksum mismatch.' }
+        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne 'e1ac77e25d315f133e3606327fbe6828a3744d56129e6eb3735f7267fa73f64c') { throw 'IKELOS release checksum mismatch.' }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [IO.Compression.ZipFile]::ExtractToDirectory($zip,$dir)
         Write-Host ("IKELOS " + ([Uri]$url).Segments[-2].TrimEnd('/'))
