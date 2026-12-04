@@ -11,11 +11,12 @@
     try {
         [Net.ServicePointManager]::SecurityProtocol = $tls -bor [Net.SecurityProtocolType]::Tls12
         $zip = Join-Path $dir 'release.zip'
-        $url = 'https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.2/IKELOS-Windows-x64.zip'
+        $url = 'https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.3/IKELOS-Windows-x64.zip'
         Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip -TimeoutSec 120
-        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne 'ab9f9c3b0de82f8929946de9304d94d4378066d3cc198a2b9898ac6e691a5218') { throw 'IKELOS release checksum mismatch.' }
+        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '1dad56d4bd8ed730577f21cdf01cb348d5083e53ad35ad297bd2e46a1f4beb70') { throw 'IKELOS release checksum mismatch.' }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [IO.Compression.ZipFile]::ExtractToDirectory($zip,$dir)
+        Write-Host ("IKELOS " + ([Uri]$url).Segments[-2].TrimEnd('/'))
         & $shell -NoLogo -NoProfile -File (Join-Path $dir 'tui.ps1')
         if ($LASTEXITCODE) { throw "IKELOS terminal exited with code $LASTEXITCODE." }
     } finally {
