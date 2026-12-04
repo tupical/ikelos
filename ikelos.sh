@@ -4,7 +4,7 @@
 # macOS Apple silicon: starts the GUI. On either platform --verify only checks the download.
 set -eu
 umask 077
-base=https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.3
+base=https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.4
 platform=$(uname -s)-$(uname -m)
 case "$platform" in
     Linux-x86_64) asset=IKELOS-Linux-x86_64.tar.gz; expected=aadf753a2091914ad9ce000e56e9848225d7038043a6154124bb0d00605bbb07 ;;
