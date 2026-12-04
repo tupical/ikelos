@@ -4,11 +4,11 @@
 # macOS Apple silicon: starts the GUI; pass "tui" for the terminal. --verify checks the download.
 set -eu
 umask 077
-base=https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.5
+base=https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.6
 platform=$(uname -s)-$(uname -m)
 case "$platform" in
-    Linux-x86_64) asset=IKELOS-Linux-x86_64.tar.gz; expected=670639812888c362c2f22c588a729edcb458a2abfe4779e817cd9bb60a67274d ;;
-    Darwin-arm64) asset=IKELOS-macOS-arm64.zip; expected=645762c9f314658986c836eebc1116ffba680c9d4ddd7665117af65f47650303 ;;
+    Linux-x86_64) asset=IKELOS-Linux-x86_64.tar.gz; expected=3d53a489c85c41077d53f45522b37accfc4ea05c42e6fc0f67c17416aa6e3446 ;;
+    Darwin-arm64) asset=IKELOS-macOS-arm64.zip; expected=63e4d0847d55941ff197458a573cf384e21544ba5e82a67de9216e5c2d138519 ;;
     *) echo "Unsupported platform: $platform" >&2; exit 1 ;;
 esac
 work=$(mktemp -d "${TMPDIR:-/tmp}/ikelos.XXXXXXXX")
