@@ -4,11 +4,11 @@
 # macOS Apple silicon: starts the GUI; pass "tui" for the terminal. --verify checks the download.
 set -eu
 umask 077
-base=https://github.com/tupical/ikelos/releases/download/v0.1.0-preview.10
+base=https://github.com/tupical/ikelos/releases/download/v0.1.14
 platform=$(uname -s)-$(uname -m)
 case "$platform" in
-    Linux-x86_64) asset=IKELOS-Linux-x86_64.tar.gz; expected=89c339f8c67641e7532dfa4903f5412b161c1c266d7e1378461438eb2d3b3814 ;;
-    Darwin-arm64) asset=IKELOS-macOS-arm64.zip; expected=24147842c4df3ade27b25d1a4ad9e20a3c724c8246c6c22f74a9f352993c19ac ;;
+    Linux-x86_64) asset=IKELOS-Linux-x86_64.tar.gz; expected=31854600c8c9e6b1ed4d6d80b776536f23c907e5f4c677f72a9b516f08f3acc6 ;;
+    Darwin-arm64) asset=IKELOS-macOS-arm64.zip; expected=84b116a19a91e05d49ed8c527bf553f1b7206ef2f66ef698e8927398d00d4ad9 ;;
     *) echo "Unsupported platform: $platform" >&2; exit 1 ;;
 esac
 work=$(mktemp -d "${TMPDIR:-/tmp}/ikelos.XXXXXXXX")
@@ -26,15 +26,24 @@ if [ "$platform" = Darwin-arm64 ]; then
     ditto -x -k "$work/asset" "$work"
     codesign --verify --deep --strict "$work/IKELOS.app"
     [ "${1:-}" != --verify ] || { echo 'IKELOS macOS verified'; exit 0; }
-    if [ "${1:-}" != tui ]; then open -W "$work/IKELOS.app"; exit; fi
     resources=$work/IKELOS.app/Contents/Resources
+    case "${1:-}" in
+        install-vpn) sudo "$resources/vpn/install.sh" install </dev/tty; exit ;;
+        uninstall-vpn) sudo "$resources/vpn/install.sh" uninstall </dev/tty; exit ;;
+        tui) ;;
+        *) open -W "$work/IKELOS.app"; exit ;;
+    esac
     cli=$resources/ikelos
     XDG_CONFIG_HOME=$HOME/.ikelos-desktop
 else
     tar -xzf "$work/asset" -C "$work"
     resources=$work
     cli=$work/ikelos
-    [ "${1:-}" != --verify ] || { "$cli" version; exit 0; }
+    case "${1:-}" in
+        --verify) echo 'IKELOS Linux verified'; exit ;;
+        install-vpn) sudo "$resources/install-vpn.sh" </dev/tty; exit ;;
+        uninstall-vpn) sudo "$resources/install-vpn.sh" remove </dev/tty; exit ;;
+    esac
     XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/ikelos-public"
 fi
 export XDG_CONFIG_HOME
