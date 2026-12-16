@@ -6,8 +6,8 @@ umask 077
     echo 'Dev requires Linux x86_64. For macOS use the stable channel.' >&2
     exit 1
 }
-url=https://github.com/tupical/ikelos/releases/download/0.1.18-dev.3/IKELOS-Linux-x86_64.tar.gz
-expected=577f3f9463bb39f41913343933ca96b4469fbcb0e61d95047b633e94352a82d3
+url=https://github.com/tupical/ikelos/releases/download/0.1.18-dev.4/IKELOS-Linux-x86_64.tar.gz
+expected=35c9ca18d7cb3babf24863a97b88d425f10a96b7a3258e22d14eae12e30d9c19
 work=$(mktemp -d "${TMPDIR:-/tmp}/ikelos-dev.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 1' HUP INT TERM
