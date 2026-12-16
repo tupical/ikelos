@@ -6,8 +6,8 @@ umask 077
     echo 'Dev requires Linux x86_64. For macOS use the stable channel.' >&2
     exit 1
 }
-url=https://github.com/tupical/ikelos/releases/download/0.1.18-dev.2/IKELOS-Linux-x86_64.tar.gz
-expected=5764ea95262be4595f41df4275433ae96c1fc3d8d12e3229c0998eb45b4a2f26
+url=https://github.com/tupical/ikelos/releases/download/0.1.18-dev.3/IKELOS-Linux-x86_64.tar.gz
+expected=577f3f9463bb39f41913343933ca96b4469fbcb0e61d95047b633e94352a82d3
 work=$(mktemp -d "${TMPDIR:-/tmp}/ikelos-dev.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 1' HUP INT TERM
@@ -15,9 +15,9 @@ curl --fail --silent --show-error --location --proto '=https' --proto-redir '=ht
     --connect-timeout 15 --max-time 180 --output "$work/asset" "$url"
 digest=$(sha256sum "$work/asset")
 [ "${digest%% *}" = "$expected" ] || { echo 'IKELOS dev checksum mismatch.' >&2; exit 1; }
+[ "${1:-}" != --verify ] || { echo "IKELOS dev verified"; exit 0; }
 tar -xzf "$work/asset" -C "$work"
 case "${1:-}" in
-    --verify) "$work/ikelos" version ;;
     install-vpn) sudo "$work/install-vpn.sh" </dev/tty ;;
     uninstall-vpn) sudo "$work/install-vpn.sh" remove </dev/tty ;;
     ''|tui|session) "$work/start.sh" "$@" </dev/tty ;;
