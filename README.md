@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/tupical/ikelos/releases/latest"><img src="https://img.shields.io/github/v/release/tupical/ikelos?label=stable&amp;style=flat-square&amp;color=0891b2" alt="Стабильный выпуск" /></a>
-  <a href="https://github.com/tupical/ikelos/releases/tag/0.1.18-dev.3"><img src="https://img.shields.io/badge/dev-0.1.18--dev.3-536dec?style=flat-square" alt="Версия для тестирования 0.1.18-dev.3" /></a>
+  <a href="https://github.com/tupical/ikelos/releases/tag/0.1.18-dev.4"><img src="https://img.shields.io/badge/dev-0.1.18--dev.4-536dec?style=flat-square" alt="Версия для тестирования 0.1.18-dev.4" /></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-111b33?style=flat-square" alt="Windows, Linux, macOS" />
 </p>
 
@@ -18,10 +18,10 @@
 
 Для повседневной работы выберите **stable**. В **dev** можно попробовать новый интерфейс GPUI, статистику подписок и интеграцию с Webshare.
 
-| Система | [Stable](https://github.com/tupical/ikelos/releases/latest) | [Dev](https://github.com/tupical/ikelos/releases/tag/0.1.18-dev.3) |
+| Система | [Stable](https://github.com/tupical/ikelos/releases/latest) | [Dev](https://github.com/tupical/ikelos/releases/tag/0.1.18-dev.4) |
 | --- | --- | --- |
-| Windows x64 | [Установщик с VPN](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-VPN-Windows-x64.msi) · [ZIP](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-Windows-x64.zip) | [ZIP с GPUI](https://github.com/tupical/ikelos/releases/download/0.1.18-dev.3/IKELOS-Windows-x64.zip) |
-| Linux x86_64 | [Терминал](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-Linux-x86_64.tar.gz) | [GPUI и терминал](https://github.com/tupical/ikelos/releases/download/0.1.18-dev.3/IKELOS-Linux-x86_64.tar.gz) |
+| Windows x64 | [Установщик с VPN](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-VPN-Windows-x64.msi) · [ZIP](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-Windows-x64.zip) | [ZIP с GPUI](https://github.com/tupical/ikelos/releases/download/0.1.18-dev.4/IKELOS-Windows-x64.zip) |
+| Linux x86_64 | [Терминал](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-Linux-x86_64.tar.gz) | [GPUI и терминал](https://github.com/tupical/ikelos/releases/download/0.1.18-dev.4/IKELOS-Linux-x86_64.tar.gz) |
 | macOS · Apple silicon | [IKELOS.app](https://github.com/tupical/ikelos/releases/latest/download/IKELOS-macOS-arm64.zip) | — |
 
 ## Быстрый старт
@@ -54,7 +54,9 @@ curl -fsSL https://raw.githubusercontent.com/tupical/ikelos/stable/ikelos.sh | s
 
 ## Где хранятся профили
 
-**Stable и dev с версии 0.1.18-dev.3 используют общие профили и подписки** у одного пользователя на одном компьютере. Изменения и удаления видны в обоих каналах. Перед переключением закройте клиент, включая значок в трее. В Linux после закрытия окна выполните `./start.sh ctl quit`.
+**Stable и dev с версии 0.1.18-dev.3 используют общие профили и подписки** у одного пользователя на одном компьютере. Изменения и удаления видны в обоих каналах. Одновременно можно открыть только один сеанс.
+
+В Windows закройте первый клиент через **Выход** в меню значка IKELOS в трее или нажмите **Q** в терминале. В окне dev нажмите **Повторить запуск** или **Ctrl+R**. В Linux после закрытия окна выполните `./start.sh ctl quit`.
 
 | Система | Каталог данных |
 | --- | --- |
@@ -64,4 +66,4 @@ curl -fsSL https://raw.githubusercontent.com/tupical/ikelos/stable/ikelos.sh | s
 
 При первом запуске dev добавляет профили из старых каталогов dev. При совпадении подписок сохраняется версия stable. Старые файлы остаются на месте. Модули Linux проверяются отдельными ключами для каждого канала. После импорта профиля для GPUI можно установить его модули командой `./start.sh install-modules 1`, заменив 1 номером профиля.
 
-[История выпусков](https://github.com/tupical/ikelos/releases) · [SHA-256 stable](https://github.com/tupical/ikelos/releases/latest/download/SHA256SUMS) · [SHA-256 dev](https://github.com/tupical/ikelos/releases/download/0.1.18-dev.3/SHA256SUMS)
+[История выпусков](https://github.com/tupical/ikelos/releases) · [SHA-256 stable](https://github.com/tupical/ikelos/releases/latest/download/SHA256SUMS) · [SHA-256 dev](https://github.com/tupical/ikelos/releases/download/0.1.18-dev.4/SHA256SUMS)
