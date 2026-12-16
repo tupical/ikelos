@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>IKELOS</title>
+  <defs>
+    <linearGradient id="sky" x2=".8" y2="1">
+      <stop stop-color="#183260"/><stop offset="1" stop-color="#090e26"/>
+    </linearGradient>
+    <linearGradient id="moon" x1=".1" y1=".1" x2=".8" y2="1">
+      <stop stop-color="#a4fff1"/><stop offset=".55" stop-color="#37d6eb"/><stop offset="1" stop-color="#5086ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="60" fill="url(#sky)" stroke="#304873" stroke-width="4"/>
+  <path d="M138 42A87 87 0 1 0 214 154A77 77 0 0 1 138 42Z" fill="url(#moon)"/>
+  <path d="M85 166Q99 136 161 103" fill="none" stroke="#102148" stroke-width="24"/>
+  <path d="M74 178Q95 138 165 101" fill="none" stroke="#f2fcff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="74" cy="178" r="12" fill="#f2fcff"/>
+  <path d="M173 56Q180 88 211 94Q180 101 173 132Q166 101 135 94Q166 88 173 56" fill="#f2fcff"/>
+</svg>

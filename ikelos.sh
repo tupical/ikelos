@@ -14,8 +14,14 @@ esac
 work=$(mktemp -d "${TMPDIR:-/tmp}/ikelos.XXXXXXXX")
 trap 'rm -rf "$work"' 0
 trap 'exit 1' HUP INT TERM
-curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
-    --connect-timeout 15 --max-time 180 --output "$work/asset" "$base/$asset"
+if [ "${1:-}" = --archive ]; then
+    [ "$#" -ge 2 ] && [ -f "$2" ] || { echo 'Expected --archive FILE' >&2; exit 1; }
+    cat < "$2" > "$work/asset"
+    shift 2
+else
+    curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+        --connect-timeout 15 --max-time 180 --output "$work/asset" "$base/$asset"
+fi
 if command -v sha256sum >/dev/null 2>&1; then
     digest=$(sha256sum "$work/asset")
 else
